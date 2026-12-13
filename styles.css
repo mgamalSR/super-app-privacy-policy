@@ -1,0 +1,142 @@
+/* Saferoad Super App — Privacy Policy
+   Brand colors taken from the app theme (lib/src/brand.dart):
+   Teal #0D97B9, gradient #087F9E–#16A9C0, ink #1F2933, slate #64748B,
+   line #E6EAEF, bg #F7F9FB. No external fonts/scripts/trackers. */
+
+:root {
+  --teal: #0D97B9;
+  --teal-dark: #087F9E;
+  --teal-light: #16A9C0;
+  --ink: #1F2933;
+  --slate: #475569;      /* darkened from app slate for AA body contrast */
+  --line: #E6EAEF;
+  --bg: #F7F9FB;
+  --card: #FFFFFF;
+  --pending-bg: #FFF3CD;
+  --pending-ink: #7A5B00;
+  --maxw: 880px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", "Noto Kufi Arabic", sans-serif;
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* RTL: driven by <html dir="rtl"> set by the language switcher. */
+[dir="rtl"] body { font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal-light));
+  color: #fff;
+  padding: 28px 20px 32px;
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+/* Logo is a grey wordmark on transparent bg; seat it on white for contrast. */
+.header-inner img { height: 40px; width: auto; display: block; background: #fff; padding: 8px 14px; border-radius: 10px; }
+.header-text { flex: 1 1 260px; }
+.header-text h1 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.header-text p { margin: 4px 0 0; opacity: 0.92; font-size: 0.95rem; }
+
+.lang-switch {
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.55);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lang-switch:hover { background: rgba(255,255,255,0.3); }
+.lang-switch:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+}
+.meta {
+  color: var(--slate);
+  font-size: 0.9rem;
+  margin: 0 0 24px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 26px;
+  margin: 0 0 20px;
+}
+
+h2 {
+  color: var(--teal-dark);
+  font-size: 1.25rem;
+  margin: 28px 0 10px;
+  scroll-margin-top: 16px;
+}
+h2:first-child { margin-top: 0; }
+h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+p, li { color: #2b3440; }
+a { color: var(--teal-dark); }
+
+/* ---------- Table of contents ---------- */
+.toc { background: var(--card); }
+.toc h2 { margin-top: 0; }
+.toc ol { margin: 0; padding-inline-start: 22px; columns: 2; column-gap: 32px; }
+.toc li { margin: 4px 0; break-inside: avoid; }
+@media (max-width: 560px){ .toc ol { columns: 1; } }
+
+/* ---------- Permissions table ---------- */
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.95rem; }
+th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #EAF6F9; color: var(--teal-dark); font-weight: 700; }
+
+/* ---------- Pending-confirmation marker ---------- */
+.pending {
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+  border: 1px dashed #D9B44A;
+  border-radius: 6px;
+  padding: 1px 7px;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+  color: var(--slate);
+  text-align: center;
+  padding: 24px 20px;
+  font-size: 0.9rem;
+}
+.site-footer a { color: var(--teal-dark); font-weight: 600; }
+
+/* ---------- Language visibility ---------- */
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+
+/* ---------- Motion / accessibility ---------- */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (min-width: 900px){ .header-text h1 { font-size: 1.7rem; } }
